@@ -171,7 +171,8 @@ class _TextLineState extends State<TextLine> {
     }
     final textSpan = _getTextSpanForWholeLine();
     final strutStyle =
-        StrutStyle.fromTextStyle(textSpan.style ?? const TextStyle());
+        StrutStyle.fromTextStyle(textSpan.style ?? const TextStyle(),
+            forceStrutHeight: true); // notebook patch: uniform line height
     final textAlign = _getTextAlign();
     final child = RichText(
       key: _richTextKey,
